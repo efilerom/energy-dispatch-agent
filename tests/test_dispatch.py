@@ -75,7 +75,15 @@ class DispatchTest(unittest.TestCase):
                     self.assertEqual(len(policy["soc_end_of_hour"]), 24)
                 self.assertTrue((Path(run["run_directory"]) / "emhass" / "opt_res_latest.csv").is_file())
             self.assertIn("回放费用变化 +0.5023", second["answer"])
-            self.assertIn("回放购电峰值变化 +0.000", second["answer"])
+            # Equal-cost dispatches can place charging in different low-price hours.
+            before_peak, after_peak = (
+                max(run["policies"]["emhass"]["grid_import_kwh_by_hour"]["replay"])
+                for run in (before, after)
+            )
+            peak_change = after_peak - before_peak
+            self.assertAlmostEqual(after["change_from_previous"]["policies"]["emhass"]["replay"]["peak_kw"],
+                                   peak_change)
+            self.assertIn(f"回放购电峰值变化 {peak_change:+.3f} kW", second["answer"])
 
     def test_joint_plan_import_limit_and_report_tool(self):
         arguments = {
