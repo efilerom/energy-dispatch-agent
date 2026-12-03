@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>园区能源调度 · 事件回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2ed;color:#182e29;font:16px/1.6 "Noto Sans CJK SC",system-ui,sans-serif}header{background:#143a34;color:white}header div,main{max-width:980px;margin:auto;padding:24px clamp(14px,4vw,48px)}h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(26px,5vw,42px)}header p{color:#c6e2d5}nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}nav a{background:white;border:1px solid #b6c8bb;color:#184337;text-decoration:none;padding:6px 15px;border-radius:20px}nav a[aria-current=true]{background:#165947;color:white}.day{background:#fff;padding:clamp(14px,3vw,30px);border:1px solid #cbd9cc;border-radius:10px}h2{font-size:29px}.date,small,.legend,caption{color:#4a635b}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #cbd9cc;padding:12px 0;margin-bottom:17px}.metrics div{color:#405a50}.metrics strong{display:block;color:#155f47;font:600 clamp(17px,3vw,29px)/1.5 system-ui}svg{width:100%;display:block}svg text{font:12px system-ui;fill:#3d574e}.grid{stroke:#d8e0d9}.baseline,.adjusted,.notice,.limit{fill:none}.baseline{stroke:#7b6b4b;stroke-width:4;stroke-dasharray:5 5}.adjusted{stroke:#077658;stroke-width:2}.notice{stroke:#70867f;stroke-dasharray:2 3}.limit{stroke:#bd5350;stroke-dasharray:7 4}.legend span{color:#087657}small{display:block;margin-bottom:20px}article{border-left:3px solid #8daf9f;padding-left:18px;margin:15px 0 22px}summary{cursor:pointer;padding:5px 0}code{color:#48665a;font-size:12px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f1;padding:12px}ol{padding-left:22px}td,th{padding:4px;border-bottom:1px solid #dce5dc}table{font-size:14px;width:100%;text-align:right}caption{text-align:left}.billing{border-top:1px solid #cbd9cc;padding-top:10px}@media(max-width:550px){.metrics{grid-template-columns:1fr;gap:7px}.metrics strong{display:inline;margin-left:10px}.legend,small{font-size:12px}}
+</style></head><body><header><div><h1>园区能源调度 · 事件回放</h1><p>CityLearn 历史负荷与光伏 · 模拟站点通知及模型响应 · 真实优化求解</p></div></header>
+<main><nav aria-label="切换回放场景"><a href="#d2022-08-03">临时办公活动</a><a href="#d2022-08-02">车辆提前离场</a><a href="#d2022-08-04">光伏预报修订</a></nav><section id="d2022-08-03" class="day"><p class="date">2022-08-03 · Building_1</p><h2>临时办公活动</h2>
+        <div class="metrics"><div>购电峰值（kW）<strong>7.26 → 5.95</strong></div>
+        <div>车辆缺电（kWh）<strong>0 → 0</strong></div>
+        <div>同等服务净节费<strong>+0.00 USD</strong></div></div>
+        <h3>全天购电功率</h3><p class="legend">┄ 日前计划　<span>━ 调整后</span>　红色虚线为购电目标</p><svg viewBox="0 0 790 225" role="img" aria-label="各小时平均购电功率，虚线为日前计划，实线为调整后"><rect x="42" y="35" width="522" height="160" fill="#edf1ee"/><path class="grid" d="M42 195.0h696"/><text x="32" y="199.0" text-anchor="end">0</text><path class="grid" d="M42 156.25h696"/><text x="32" y="160.25" text-anchor="end">2</text><path class="grid" d="M42 117.5h696"/><text x="32" y="121.5" text-anchor="end">4</text><path class="grid" d="M42 78.75h696"/><text x="32" y="82.75" text-anchor="end">6</text><path class="grid" d="M42 40.0h696"/><text x="32" y="44.0" text-anchor="end">8</text><text x="42" y="217" text-anchor="middle">00:00</text><text x="158" y="217" text-anchor="middle">04:00</text><text x="274" y="217" text-anchor="middle">08:00</text><text x="390" y="217" text-anchor="middle">12:00</text><text x="506" y="217" text-anchor="middle">16:00</text><text x="622" y="217" text-anchor="middle">20:00</text><text x="738" y="217" text-anchor="middle">24:00</text><path class="notice" d="M564 32V195"/><text x="564" y="23" text-anchor="middle">18:00</text><path class="limit" d="M42 78.75h696"/><text x="746" y="82.75">6 kW</text><polyline class="baseline" points="42,176.32 71,176.32 71,176.21 100,176.21 100,176.01 129,176.01 129,176.13 158,176.13 158,167.51 187,167.51 187,184.98 216,184.98 216,184.42 245,184.42 245,195.00 274,195.00 274,186.23 303,186.23 303,170.41 332,170.41 332,181.67 361,181.67 361,195.00 390,195.00 390,195.00 419,195.00 419,195.00 448,195.00 448,195.00 477,195.00 477,195.00 506,195.00 506,195.00 535,195.00 535,157.45 564,157.45 564,141.74 593,141.74 593,139.05 622,139.05 622,54.33 651,54.33 651,79.78 680,79.78 680,93.36 709,93.36 709,177.31 738,177.31"/><polyline class="adjusted" points="42,176.32 71,176.32 71,176.21 100,176.21 100,176.01 129,176.01 129,176.13 158,176.13 158,167.51 187,167.51 187,184.98 216,184.98 216,184.42 245,184.42 245,195.00 274,195.00 274,186.23 303,186.23 303,170.41 332,170.41 332,181.67 361,181.67 361,195.00 390,195.00 390,195.00 419,195.00 419,195.00 448,195.00 448,195.00 477,195.00 477,195.00 506,195.00 506,195.00 535,195.00 535,157.45 564,157.45 564,162.78 593,162.78 593,118.02 622,118.02 622,93.48 651,93.48 651,79.78 680,79.78 680,93.36 709,93.36 709,138.15 738,138.15"/></svg>
+        <small>阴影为首次通知前已执行的时段，竖线标记每次通知。曲线按最终日结记录绘制。</small>
+        <h3>事件与工具调用</h3><article><h3>18:00　18:00–21:00 增加 1.2 kW 负荷</h3>
+    <ol><li><details><summary>读取企业日历 <code>get_calendar_events</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;events&quot;: [
+      {
+        &quot;attendees&quot;: 10,
+        &quot;end_hour&quot;: 21,
+        &quot;start_hour&quot;: 18
+      }
+    ],
+    &quot;load_changes&quot;: [
+      {
+        &quot;type&quot;: &quot;calendar_load&quot;,
+        &quot;start_hour&quot;: 18,
+        &quot;end_hour&quot;: 21,
+        &quot;extra_kw&quot;: 1.2
+      }
+    ]
+  }
+}</pre></details></li><li><details><summary>读取辐照预报 <code>get_weather_forecast</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;forecasts&quot;: [],
+    &quot;pv_changes&quot;: []
+  }
+}</pre></details></li><li><details><summary>读取设备状态 <code>get_device_state</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;mode&quot;: &quot;simulation&quot;,
+    &quot;observed_through_hour&quot;: 17,
+    &quot;battery_soc_pct&quot;: 99.34210526315789,
+    &quot;vehicle_connected&quot;: true,
+    &quot;vehicle_departure_hour&quot;: 23,
+    &quot;vehicle_remaining_kwh&quot;: 6.0,
+    &quot;notices&quot;: []
+  }
+}</pre></details></li><li><details><summary>检查剩余计划 <code>inspect_plan</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;known_through_hour&quot;: 17,
+    &quot;soc_at_notification_pct&quot;: 99.34210526315789,
+    &quot;current&quot;: {
+      &quot;cost&quot;: 8.365582262143752,
+      &quot;import_kwh&quot;: 25.893906927868546,
+      &quot;peak_kw&quot;: 6.7275498249122805,
+      &quot;grid_excess_kwh&quot;: 0.7275498249122805,
+      &quot;over_limit_hours&quot;: 1,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.7999999999999999,
+      &quot;stress_grid_excess_kwh&quot;: 1.063078941201879
+    },
+    &quot;ev&quot;: {
+      &quot;arrival_hour&quot;: 16,
+      &quot;departure_hour&quot;: 23,
+      &quot;energy_kwh&quot;: 6,
+      &quot;power_kw&quot;: 3
+    },
+    &quot;near_term_net_load_kw&quot;: [
+      5.5855,
+      5.7549,
+      4.7065,
+      1.6822
+    ],
+    &quot;near_term_reserve_pct&quot;: [
+      50.0,
+      50.0,
+      50.0,
+      50.0
+    ]
+  }
+}</pre></details></li><li><details><summary>试算候选方案 · C1 · 0.35 kW 预留 · 未通过 <code>try_dispatch</code></summary><pre>{
+  &quot;arguments&quot;: {
+    &quot;margin_kw&quot;: 0.35
+  },
+  &quot;result&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;margin_kw&quot;: 0.35,
+    &quot;forecast&quot;: {
+      &quot;cost&quot;: 8.365582262143752,
+      &quot;import_kwh&quot;: 25.893906927868546,
+      &quot;peak_kw&quot;: 5.7375,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.8000000000000002,
+      &quot;stress_grid_excess_kwh&quot;: 0.4874999999999998
+    },
+    &quot;eligible&quot;: false
+  }
+}</pre></details></li><li><details><summary>试算候选方案 · C2 · 1.5 kW 预留 · 通过 <code>try_dispatch</code></summary><pre>{
+  &quot;arguments&quot;: {
+    &quot;margin_kw&quot;: 1.5
+  },
+  &quot;result&quot;: {
+    &quot;candidate_id&quot;: &quot;C2&quot;,
+    &quot;margin_kw&quot;: 1.5,
+    &quot;forecast&quot;: {
+      &quot;cost&quot;: 8.365582262143752,
+      &quot;import_kwh&quot;: 25.893906927868546,
+      &quot;peak_kw&quot;: 4.706497193333333,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.8000000000000002,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;eligible&quot;: true
+  }
+}</pre></details></li><li><details><summary>选定方案 <code>select_dispatch</code></summary><pre>{
+  &quot;arguments&quot;: {
+    &quot;candidate_id&quot;: &quot;C2&quot;,
+    &quot;reason&quot;: &quot;已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。&quot;
+  },
+  &quot;result&quot;: {
+    &quot;candidate_id&quot;: &quot;C2&quot;,
+    &quot;reason&quot;: &quot;已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。&quot;,
+    &quot;forecast&quot;: {
+      &quot;cost&quot;: 8.365582262143752,
+      &quot;import_kwh&quot;: 25.893906927868546,
+      &quot;peak_kw&quot;: 4.706497193333333,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.8000000000000002,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;margin_kw&quot;: 1.5
+  }
+}</pre></details></li></ol><p><b>采用新计划</b> · 已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。</p>
+    <details><summary>查看本次改变的 4 个时段</summary>
+    <table><caption>功率单位 kW，电池正值为放电</caption><tr><th>时段</th><th>原电池</th><th>新电池</th><th>原充电桩</th><th>新充电桩</th></tr><tr><td>18:00</td><td>0.00</td><td>1.09</td><td>0.00</td><td>0.00</td></tr><tr><td>19:00</td><td>3.00</td><td>1.91</td><td>0.00</td><td>0.00</td></tr><tr><td>20:00</td><td>-2.02</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>23:00</td><td>0.00</td><td>-2.02</td><td>0.00</td><td>0.00</td></tr></table></details></article>
+        <details class="billing"><summary>逐小时账单 · 24 条</summary><table><caption>电量 kWh，电价 USD/kWh，费用 USD</caption>
+        <tr><th>时段</th><th>原购电</th><th>新购电</th><th>电价</th><th>原费用</th><th>新费用</th></tr><tr><td>00:00</td><td>0.96</td><td>0.96</td><td>0.22</td><td>0.2122</td><td>0.2122</td></tr><tr><td>01:00</td><td>0.97</td><td>0.97</td><td>0.22</td><td>0.2134</td><td>0.2134</td></tr><tr><td>02:00</td><td>0.98</td><td>0.98</td><td>0.22</td><td>0.2156</td><td>0.2156</td></tr><tr><td>03:00</td><td>0.97</td><td>0.97</td><td>0.22</td><td>0.2142</td><td>0.2142</td></tr><tr><td>04:00</td><td>1.42</td><td>1.42</td><td>0.22</td><td>0.3121</td><td>0.3121</td></tr><tr><td>05:00</td><td>0.52</td><td>0.52</td><td>0.22</td><td>0.1138</td><td>0.1138</td></tr><tr><td>06:00</td><td>0.55</td><td>0.55</td><td>0.22</td><td>0.1202</td><td>0.1202</td></tr><tr><td>07:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>08:00</td><td>0.45</td><td>0.45</td><td>0.22</td><td>0.0996</td><td>0.0996</td></tr><tr><td>09:00</td><td>1.27</td><td>1.27</td><td>0.22</td><td>0.2792</td><td>0.2792</td></tr><tr><td>10:00</td><td>0.69</td><td>0.69</td><td>0.22</td><td>0.1514</td><td>0.1514</td></tr><tr><td>11:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>12:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>13:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>14:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>15:00</td><td>0.00</td><td>0.00</td><td>0.54</td><td>0.0000</td><td>0.0000</td></tr><tr><td>16:00</td><td>0.00</td><td>0.00</td><td>0.54</td><td>0.0000</td><td>0.0000</td></tr><tr><td>17:00</td><td>1.94</td><td>1.94</td><td>0.54</td><td>1.0464</td><td>1.0464</td></tr><tr><td>18:00</td><td>2.75</td><td>1.66</td><td>0.54</td><td>1.4843</td><td>0.8981</td></tr><tr><td>19:00</td><td>2.89</td><td>3.97</td><td>0.54</td><td>1.5594</td><td>2.1456</td></tr><tr><td>20:00</td><td>7.26</td><td>5.24</td><td>0.22</td><td>1.5973</td><td>1.1527</td></tr><tr><td>21:00</td><td>5.95</td><td>5.95</td><td>0.22</td><td>1.3083</td><td>1.3083</td></tr><tr><td>22:00</td><td>5.25</td><td>5.25</td><td>0.22</td><td>1.1541</td><td>1.1541</td></tr><tr><td>23:00</td><td>0.91</td><td>2.93</td><td>0.22</td><td>0.2008</td><td>0.6455</td></tr></table></details></section><section id="d2022-08-02" class="day"><p class="date">2022-08-02 · Building_1</p><h2>车辆提前离场</h2>
+        <div class="metrics"><div>购电峰值（kW）<strong>4.92 → 5.26</strong></div>
+        <div>车辆缺电（kWh）<strong>6 → 0</strong></div>
+        <div>同等服务净节费<strong>服务水平不同</strong></div></div>
+        <h3>全天购电功率</h3><p class="legend">┄ 日前计划　<span>━ 调整后</span>　红色虚线为购电目标</p><svg viewBox="0 0 790 225" role="img" aria-label="各小时平均购电功率，虚线为日前计划，实线为调整后"><rect x="42" y="35" width="493" height="160" fill="#edf1ee"/><path class="grid" d="M42 195.0h696"/><text x="32" y="199.0" text-anchor="end">0</text><path class="grid" d="M42 143.33333333333334h696"/><text x="32" y="147.33333333333334" text-anchor="end">2</text><path class="grid" d="M42 91.66666666666667h696"/><text x="32" y="95.66666666666667" text-anchor="end">4</text><path class="grid" d="M42 40.0h696"/><text x="32" y="44.0" text-anchor="end">6</text><text x="42" y="217" text-anchor="middle">00:00</text><text x="158" y="217" text-anchor="middle">04:00</text><text x="274" y="217" text-anchor="middle">08:00</text><text x="390" y="217" text-anchor="middle">12:00</text><text x="506" y="217" text-anchor="middle">16:00</text><text x="622" y="217" text-anchor="middle">20:00</text><text x="738" y="217" text-anchor="middle">24:00</text><path class="notice" d="M535 32V195"/><text x="535" y="23" text-anchor="middle">17:00</text><path class="limit" d="M42 40.0h696"/><text x="746" y="44.0">6 kW</text><polyline class="baseline" points="42,169.70 71,169.70 71,193.29 100,193.29 100,192.82 129,192.82 129,171.48 158,171.48 158,168.90 187,168.90 187,166.84 216,166.84 216,175.53 245,175.53 245,178.58 274,178.58 274,182.60 303,182.60 303,195.00 332,195.00 332,195.00 361,195.00 361,195.00 390,195.00 390,195.00 419,195.00 419,195.00 448,195.00 448,195.00 477,195.00 477,195.00 506,195.00 506,145.69 535,145.69 535,140.16 564,140.16 564,85.74 593,85.74 593,97.40 622,97.40 622,67.81 651,67.81 651,169.20 680,169.20 680,174.43 709,174.43 709,96.54 738,96.54"/><polyline class="adjusted" points="42,169.70 71,169.70 71,193.29 100,193.29 100,192.82 129,192.82 129,171.48 158,171.48 158,168.90 187,168.90 187,166.84 216,166.84 216,175.53 245,175.53 245,178.58 274,178.58 274,182.60 303,182.60 303,195.00 332,195.00 332,195.00 361,195.00 361,195.00 390,195.00 390,195.00 419,195.00 419,195.00 448,195.00 448,195.00 477,195.00 477,195.00 506,195.00 506,145.69 535,145.69 535,62.66 564,62.66 564,59.22 593,59.22 593,60.85 622,60.85 622,93.43 651,93.43 651,146.05 680,146.05 680,160.04 709,160.04 709,96.54 738,96.54"/></svg>
+        <small>阴影为首次通知前已执行的时段，竖线标记每次通知。曲线按最终日结记录绘制。</small>
+        <h3>事件与工具调用</h3><article><h3>17:00　车辆改在 20:00 离场</h3>
+    <ol><li><details><summary>读取企业日历 <code>get_calendar_events</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;events&quot;: [],
+    &quot;load_changes&quot;: []
+  }
+}</pre></details></li><li><details><summary>读取辐照预报 <code>get_weather_forecast</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;forecasts&quot;: [],
+    &quot;pv_changes&quot;: []
+  }
+}</pre></details></li><li><details><summary>读取设备状态 <code>get_device_state</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;mode&quot;: &quot;simulation&quot;,
+    &quot;observed_through_hour&quot;: 16,
+    &quot;battery_soc_pct&quot;: 99.01809210526314,
+    &quot;vehicle_connected&quot;: true,
+    &quot;vehicle_departure_hour&quot;: 20,
+    &quot;vehicle_remaining_kwh&quot;: 6.0,
+    &quot;notices&quot;: [
+      {
+        &quot;departure_hour&quot;: 20
+      }
+    ]
+  }
+}</pre></details></li><li><details><summary>检查剩余计划 <code>inspect_plan</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;known_through_hour&quot;: 16,
+    &quot;soc_at_notification_pct&quot;: 99.01809210526314,
+    &quot;current&quot;: {
+      &quot;cost&quot;: 5.323461114619191,
+      &quot;import_kwh&quot;: 19.0237566852922,
+      &quot;peak_kw&quot;: 6.034387491666667,
+      &quot;grid_excess_kwh&quot;: 0.0343874916666671,
+      &quot;over_limit_hours&quot;: 1,
+      &quot;ev_served_kwh&quot;: 0.0,
+      &quot;ev_shortfall_kwh&quot;: 6.0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.4999999999999998,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.7999999999999998,
+      &quot;stress_grid_excess_kwh&quot;: 0.0343874916666671
+    },
+    &quot;ev&quot;: {
+      &quot;arrival_hour&quot;: 16,
+      &quot;departure_hour&quot;: 20,
+      &quot;energy_kwh&quot;: 6,
+      &quot;power_kw&quot;: 3
+    },
+    &quot;near_term_net_load_kw&quot;: [
+      1.1957,
+      1.1103,
+      3.6728,
+      5.0429
+    ],
+    &quot;near_term_reserve_pct&quot;: [
+      50.0,
+      50.0,
+      50.0,
+      50.0
+    ]
+  }
+}</pre></details></li><li><details><summary>试算候选方案 · C1 · 0.35 kW 预留 · 通过 <code>try_dispatch</code></summary><pre>{
+  &quot;arguments&quot;: {
+    &quot;margin_kw&quot;: 0.35
+  },
+  &quot;result&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;margin_kw&quot;: 0.35,
+    &quot;forecast&quot;: {
+      &quot;cost&quot;: 8.363482639619193,
+      &quot;import_kwh&quot;: 24.927085435292202,
+      &quot;peak_kw&quot;: 5.042887491666667,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5000000000000001,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.8000000000000003,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;eligible&quot;: true
+  }
+}</pre></details></li><li><details><summary>选定方案 <code>select_dispatch</code></summary><pre>{
+  &quot;arguments&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;reason&quot;: &quot;已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。&quot;
+  },
+  &quot;result&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;reason&quot;: &quot;已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。&quot;,
+    &quot;forecast&quot;: {
+      &quot;cost&quot;: 8.363482639619193,
+      &quot;import_kwh&quot;: 24.927085435292202,
+      &quot;peak_kw&quot;: 5.042887491666667,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5000000000000001,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.8000000000000003,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;margin_kw&quot;: 0.35
+  }
+}</pre></details></li></ol><p><b>采用新计划</b> · 已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。</p>
+    <details><summary>查看本次改变的 6 个时段</summary>
+    <table><caption>功率单位 kW，电池正值为放电</caption><tr><th>时段</th><th>原电池</th><th>新电池</th><th>原充电桩</th><th>新充电桩</th></tr><tr><td>17:00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>3.00</td></tr><tr><td>18:00</td><td>1.01</td><td>2.98</td><td>0.00</td><td>3.00</td></tr><tr><td>19:00</td><td>1.41</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>20:00</td><td>-0.99</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>21:00</td><td>0.90</td><td>0.00</td><td>3.00</td><td>0.00</td></tr><tr><td>22:00</td><td>0.56</td><td>0.00</td><td>3.00</td><td>0.00</td></tr></table></details></article>
+        <details class="billing"><summary>逐小时账单 · 24 条</summary><table><caption>电量 kWh，电价 USD/kWh，费用 USD</caption>
+        <tr><th>时段</th><th>原购电</th><th>新购电</th><th>电价</th><th>原费用</th><th>新费用</th></tr><tr><td>00:00</td><td>0.98</td><td>0.98</td><td>0.22</td><td>0.2155</td><td>0.2155</td></tr><tr><td>01:00</td><td>0.07</td><td>0.07</td><td>0.22</td><td>0.0146</td><td>0.0146</td></tr><tr><td>02:00</td><td>0.08</td><td>0.08</td><td>0.22</td><td>0.0185</td><td>0.0185</td></tr><tr><td>03:00</td><td>0.91</td><td>0.91</td><td>0.22</td><td>0.2003</td><td>0.2003</td></tr><tr><td>04:00</td><td>1.01</td><td>1.01</td><td>0.22</td><td>0.2223</td><td>0.2223</td></tr><tr><td>05:00</td><td>1.09</td><td>1.09</td><td>0.22</td><td>0.2398</td><td>0.2398</td></tr><tr><td>06:00</td><td>0.75</td><td>0.75</td><td>0.22</td><td>0.1658</td><td>0.1658</td></tr><tr><td>07:00</td><td>0.64</td><td>0.64</td><td>0.22</td><td>0.1399</td><td>0.1399</td></tr><tr><td>08:00</td><td>0.48</td><td>0.48</td><td>0.22</td><td>0.1056</td><td>0.1056</td></tr><tr><td>09:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>10:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>11:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>12:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>13:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>14:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>15:00</td><td>0.00</td><td>0.00</td><td>0.54</td><td>0.0000</td><td>0.0000</td></tr><tr><td>16:00</td><td>1.91</td><td>1.91</td><td>0.54</td><td>1.0308</td><td>1.0308</td></tr><tr><td>17:00</td><td>2.12</td><td>5.12</td><td>0.54</td><td>1.1464</td><td>2.7664</td></tr><tr><td>18:00</td><td>4.23</td><td>5.26</td><td>0.54</td><td>2.2839</td><td>2.8383</td></tr><tr><td>19:00</td><td>3.78</td><td>5.19</td><td>0.54</td><td>2.0402</td><td>2.8042</td></tr><tr><td>20:00</td><td>4.92</td><td>3.93</td><td>0.22</td><td>1.0831</td><td>0.8650</td></tr><tr><td>21:00</td><td>1.00</td><td>1.89</td><td>0.22</td><td>0.2197</td><td>0.4169</td></tr><tr><td>22:00</td><td>0.80</td><td>1.35</td><td>0.22</td><td>0.1752</td><td>0.2977</td></tr><tr><td>23:00</td><td>3.81</td><td>3.81</td><td>0.22</td><td>0.8385</td><td>0.8385</td></tr></table></details></section><section id="d2022-08-04" class="day"><p class="date">2022-08-04 · Building_1</p><h2>光伏预报修订</h2>
+        <div class="metrics"><div>购电峰值（kW）<strong>5.20 → 5.15</strong></div>
+        <div>车辆缺电（kWh）<strong>0 → 0</strong></div>
+        <div>同等服务净节费<strong>-0.23 USD</strong></div></div>
+        <h3>全天购电功率</h3><p class="legend">┄ 日前计划　<span>━ 调整后</span>　红色虚线为购电目标</p><svg viewBox="0 0 790 225" role="img" aria-label="各小时平均购电功率，虚线为日前计划，实线为调整后"><rect x="42" y="35" width="290" height="160" fill="#edf1ee"/><path class="grid" d="M42 195.0h696"/><text x="32" y="199.0" text-anchor="end">0</text><path class="grid" d="M42 143.33333333333334h696"/><text x="32" y="147.33333333333334" text-anchor="end">2</text><path class="grid" d="M42 91.66666666666667h696"/><text x="32" y="95.66666666666667" text-anchor="end">4</text><path class="grid" d="M42 40.0h696"/><text x="32" y="44.0" text-anchor="end">6</text><text x="42" y="217" text-anchor="middle">00:00</text><text x="158" y="217" text-anchor="middle">04:00</text><text x="274" y="217" text-anchor="middle">08:00</text><text x="390" y="217" text-anchor="middle">12:00</text><text x="506" y="217" text-anchor="middle">16:00</text><text x="622" y="217" text-anchor="middle">20:00</text><text x="738" y="217" text-anchor="middle">24:00</text><path class="notice" d="M332 32V195"/><text x="332" y="23" text-anchor="middle">10:00</text><path class="notice" d="M390 32V195"/><text x="390" y="23" text-anchor="middle">12:00</text><path class="limit" d="M42 40.0h696"/><text x="746" y="44.0">6 kW</text><polyline class="baseline" points="42,173.47 71,173.47 71,174.09 100,174.09 100,173.66 129,173.66 129,195.00 158,195.00 158,163.64 187,163.64 187,176.04 216,176.04 216,195.00 245,195.00 245,195.00 274,195.00 274,195.00 303,195.00 303,195.00 332,195.00 332,195.00 361,195.00 361,194.96 390,194.96 390,195.00 419,195.00 419,195.00 448,195.00 448,195.00 477,195.00 477,195.00 506,195.00 506,172.00 535,172.00 535,94.14 564,94.14 564,84.63 593,84.63 593,166.50 622,166.50 622,72.52 651,72.52 651,60.64 680,60.64 680,66.12 709,66.12 709,166.34 738,166.34"/><polyline class="adjusted" points="42,173.47 71,173.47 71,174.09 100,174.09 100,173.66 129,173.66 129,195.00 158,195.00 158,163.64 187,163.64 187,176.04 216,176.04 216,195.00 245,195.00 245,195.00 274,195.00 274,195.00 303,195.00 303,195.00 332,195.00 332,195.00 361,195.00 361,195.00 390,195.00 390,195.00 419,195.00 419,195.00 448,195.00 448,195.00 477,195.00 477,183.89 506,183.89 506,172.00 535,172.00 535,143.17 564,143.17 564,113.10 593,113.10 593,89.00 622,89.00 622,123.16 651,123.16 651,62.01 680,62.01 680,66.32 709,66.32 709,114.13 738,114.13"/></svg>
+        <small>阴影为首次通知前已执行的时段，竖线标记每次通知。曲线按最终日结记录绘制。</small>
+        <h3>事件与工具调用</h3><article><h3>10:00　光伏预测调整为基准的 40%</h3>
+    <ol><li><details><summary>读取企业日历 <code>get_calendar_events</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;events&quot;: [],
+    &quot;load_changes&quot;: []
+  }
+}</pre></details></li><li><details><summary>读取辐照预报 <code>get_weather_forecast</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;forecasts&quot;: [
+      {
+        &quot;end_hour&quot;: 16,
+        &quot;reference_shortwave_w_m2&quot;: 500,
+        &quot;shortwave_radiation_w_m2&quot;: 200,
+        &quot;start_hour&quot;: 10
+      }
+    ],
+    &quot;pv_changes&quot;: [
+      {
+        &quot;type&quot;: &quot;pv_factor&quot;,
+        &quot;start_hour&quot;: 10,
+        &quot;end_hour&quot;: 16,
+        &quot;fraction&quot;: 0.4
+      }
+    ]
+  }
+}</pre></details></li><li><details><summary>读取设备状态 <code>get_device_state</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;mode&quot;: &quot;simulation&quot;,
+    &quot;observed_through_hour&quot;: 9,
+    &quot;battery_soc_pct&quot;: 62.22506178906251,
+    &quot;vehicle_connected&quot;: false,
+    &quot;vehicle_departure_hour&quot;: 23,
+    &quot;vehicle_remaining_kwh&quot;: 6.0,
+    &quot;notices&quot;: []
+  }
+}</pre></details></li><li><details><summary>检查剩余计划 <code>inspect_plan</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;known_through_hour&quot;: 9,
+    &quot;soc_at_notification_pct&quot;: 62.22506178906251,
+    &quot;current&quot;: {
+      &quot;cost&quot;: 7.980985109815187,
+      &quot;import_kwh&quot;: 28.795163985705393,
+      &quot;peak_kw&quot;: 6.0,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.8000000000000002,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;ev&quot;: {
+      &quot;arrival_hour&quot;: 16,
+      &quot;departure_hour&quot;: 23,
+      &quot;energy_kwh&quot;: 6,
+      &quot;power_kw&quot;: 3
+    },
+    &quot;near_term_net_load_kw&quot;: [
+      0.9757,
+      0.7763,
+      0.3025,
+      0.7707
+    ],
+    &quot;near_term_reserve_pct&quot;: [
+      50.0,
+      50.0,
+      50.0,
+      50.0
+    ]
+  }
+}</pre></details></li><li><details><summary>试算候选方案 · C1 · 0.35 kW 预留 · 通过 <code>try_dispatch</code></summary><pre>{
+  &quot;arguments&quot;: {
+    &quot;margin_kw&quot;: 0.35
+  },
+  &quot;result&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;margin_kw&quot;: 0.35,
+    &quot;forecast&quot;: {
+      &quot;cost&quot;: 7.908078889409426,
+      &quot;import_kwh&quot;: 28.47771632495193,
+      &quot;peak_kw&quot;: 5.946899999999999,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.8000000000000002,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;eligible&quot;: true
+  }
+}</pre></details></li><li><details><summary>选定方案 <code>select_dispatch</code></summary><pre>{
+  &quot;arguments&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;reason&quot;: &quot;已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。&quot;
+  },
+  &quot;result&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;reason&quot;: &quot;已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。&quot;,
+    &quot;forecast&quot;: {
+      &quot;cost&quot;: 7.908078889409426,
+      &quot;import_kwh&quot;: 28.47771632495193,
+      &quot;peak_kw&quot;: 5.946899999999999,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.8000000000000002,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;margin_kw&quot;: 0.35
+  }
+}</pre></details></li></ol><p><b>采用新计划</b> · 已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。</p>
+    <details><summary>查看本次改变的 14 个时段</summary>
+    <table><caption>功率单位 kW，电池正值为放电</caption><tr><th>时段</th><th>原电池</th><th>新电池</th><th>原充电桩</th><th>新充电桩</th></tr><tr><td>10:00</td><td>-0.27</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>11:00</td><td>-0.69</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>12:00</td><td>-1.27</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>13:00</td><td>-0.32</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>14:00</td><td>0.00</td><td>-2.24</td><td>0.00</td><td>0.00</td></tr><tr><td>15:00</td><td>0.00</td><td>0.01</td><td>0.00</td><td>0.00</td></tr><tr><td>16:00</td><td>0.00</td><td>-0.32</td><td>0.00</td><td>0.00</td></tr><tr><td>17:00</td><td>0.04</td><td>1.94</td><td>0.00</td><td>0.00</td></tr><tr><td>18:00</td><td>0.00</td><td>1.10</td><td>0.00</td><td>0.00</td></tr><tr><td>19:00</td><td>3.00</td><td>-0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>20:00</td><td>-1.96</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>21:00</td><td>-0.05</td><td>0.00</td><td>3.00</td><td>3.00</td></tr><tr><td>22:00</td><td>-0.01</td><td>0.00</td><td>3.00</td><td>3.00</td></tr><tr><td>23:00</td><td>0.00</td><td>-2.02</td><td>0.00</td><td>0.00</td></tr></table></details></article><article><h3>12:00　光伏预测调整为基准的 100%</h3>
+    <ol><li><details><summary>读取企业日历 <code>get_calendar_events</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;events&quot;: [],
+    &quot;load_changes&quot;: []
+  }
+}</pre></details></li><li><details><summary>读取辐照预报 <code>get_weather_forecast</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;forecasts&quot;: [
+      {
+        &quot;end_hour&quot;: 16,
+        &quot;reference_shortwave_w_m2&quot;: 500,
+        &quot;shortwave_radiation_w_m2&quot;: 500,
+        &quot;start_hour&quot;: 12
+      }
+    ],
+    &quot;pv_changes&quot;: [
+      {
+        &quot;type&quot;: &quot;pv_factor&quot;,
+        &quot;start_hour&quot;: 12,
+        &quot;end_hour&quot;: 16,
+        &quot;fraction&quot;: 1.0
+      }
+    ]
+  }
+}</pre></details></li><li><details><summary>读取设备状态 <code>get_device_state</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;mode&quot;: &quot;simulation&quot;,
+    &quot;observed_through_hour&quot;: 11,
+    &quot;battery_soc_pct&quot;: 62.22506178906251,
+    &quot;vehicle_connected&quot;: false,
+    &quot;vehicle_departure_hour&quot;: 23,
+    &quot;vehicle_remaining_kwh&quot;: 6.0,
+    &quot;notices&quot;: []
+  }
+}</pre></details></li><li><details><summary>检查剩余计划 <code>inspect_plan</code></summary><pre>{
+  &quot;arguments&quot;: {},
+  &quot;result&quot;: {
+    &quot;known_through_hour&quot;: 11,
+    &quot;soc_at_notification_pct&quot;: 62.22506178906251,
+    &quot;current&quot;: {
+      &quot;cost&quot;: 6.81255570497256,
+      &quot;import_kwh&quot;: 23.498065486602542,
+      &quot;peak_kw&quot;: 5.946899999999999,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.8000000000000002,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;ev&quot;: {
+      &quot;arrival_hour&quot;: 16,
+      &quot;departure_hour&quot;: 23,
+      &quot;energy_kwh&quot;: 6,
+      &quot;power_kw&quot;: 3
+    },
+    &quot;near_term_net_load_kw&quot;: [
+      -2.7818,
+      -1.9106,
+      -2.0395,
+      -1.3863
+    ],
+    &quot;near_term_reserve_pct&quot;: [
+      50.0,
+      50.0,
+      50.0,
+      50.0
+    ]
+  }
+}</pre></details></li><li><details><summary>试算候选方案 · C1 · 0.35 kW 预留 · 通过 <code>try_dispatch</code></summary><pre>{
+  &quot;arguments&quot;: {
+    &quot;margin_kw&quot;: 0.35
+  },
+  &quot;result&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;margin_kw&quot;: 0.35,
+    &quot;forecast&quot;: {
+      &quot;cost&quot;: 6.769121113987369,
+      &quot;import_kwh&quot;: 23.300635527578947,
+      &quot;peak_kw&quot;: 5.946899999999999,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.7999999999999999,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;eligible&quot;: true
+  }
+}</pre></details></li><li><details><summary>选定方案 <code>select_dispatch</code></summary><pre>{
+  &quot;arguments&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;reason&quot;: &quot;已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。&quot;
+  },
+  &quot;result&quot;: {
+    &quot;candidate_id&quot;: &quot;C1&quot;,
+    &quot;reason&quot;: &quot;已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。&quot;,
+    &quot;forecast&quot;: {
+      &quot;cost&quot;: 6.769121113987369,
+      &quot;import_kwh&quot;: 23.300635527578947,
+      &quot;peak_kw&quot;: 5.946899999999999,
+      &quot;grid_excess_kwh&quot;: 0.0,
+      &quot;over_limit_hours&quot;: 0,
+      &quot;ev_served_kwh&quot;: 6.0,
+      &quot;ev_shortfall_kwh&quot;: 0,
+      &quot;reserve_breach_hours&quot;: 0,
+      &quot;minimum_soc&quot;: 0.5,
+      &quot;maximum_soc&quot;: 1.0,
+      &quot;terminal_soc&quot;: 0.7999999999999999,
+      &quot;stress_grid_excess_kwh&quot;: 0.0
+    },
+    &quot;margin_kw&quot;: 0.35
+  }
+}</pre></details></li></ol><p><b>采用新计划</b> · 已核对来源与试算，按车辆、电池和购电要求选用预测费用最低的合格候选。</p>
+    <details><summary>查看本次改变的 3 个时段</summary>
+    <table><caption>功率单位 kW，电池正值为放电</caption><tr><th>时段</th><th>原电池</th><th>新电池</th><th>原充电桩</th><th>新充电桩</th></tr><tr><td>14:00</td><td>-2.24</td><td>-1.16</td><td>0.00</td><td>0.00</td></tr><tr><td>15:00</td><td>0.01</td><td>-1.39</td><td>0.00</td><td>0.00</td></tr><tr><td>16:00</td><td>-0.32</td><td>0.00</td><td>0.00</td><td>0.00</td></tr></table></details></article>
+        <details class="billing"><summary>逐小时账单 · 24 条</summary><table><caption>电量 kWh，电价 USD/kWh，费用 USD</caption>
+        <tr><th>时段</th><th>原购电</th><th>新购电</th><th>电价</th><th>原费用</th><th>新费用</th></tr><tr><td>00:00</td><td>0.83</td><td>0.83</td><td>0.22</td><td>0.1833</td><td>0.1833</td></tr><tr><td>01:00</td><td>0.81</td><td>0.81</td><td>0.22</td><td>0.1780</td><td>0.1780</td></tr><tr><td>02:00</td><td>0.83</td><td>0.83</td><td>0.22</td><td>0.1817</td><td>0.1817</td></tr><tr><td>03:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>04:00</td><td>1.21</td><td>1.21</td><td>0.22</td><td>0.2670</td><td>0.2670</td></tr><tr><td>05:00</td><td>0.73</td><td>0.73</td><td>0.22</td><td>0.1615</td><td>0.1615</td></tr><tr><td>06:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>07:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>08:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>09:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>10:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>11:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0003</td><td>0.0000</td></tr><tr><td>12:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>13:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>14:00</td><td>0.00</td><td>0.00</td><td>0.22</td><td>0.0000</td><td>0.0000</td></tr><tr><td>15:00</td><td>0.00</td><td>0.43</td><td>0.54</td><td>0.0000</td><td>0.2322</td></tr><tr><td>16:00</td><td>0.89</td><td>0.89</td><td>0.54</td><td>0.4808</td><td>0.4808</td></tr><tr><td>17:00</td><td>3.90</td><td>2.01</td><td>0.54</td><td>2.1082</td><td>1.0834</td></tr><tr><td>18:00</td><td>4.27</td><td>3.17</td><td>0.54</td><td>2.3071</td><td>1.7119</td></tr><tr><td>19:00</td><td>1.10</td><td>4.10</td><td>0.54</td><td>0.5958</td><td>2.2158</td></tr><tr><td>20:00</td><td>4.74</td><td>2.78</td><td>0.22</td><td>1.0431</td><td>0.6118</td></tr><tr><td>21:00</td><td>5.20</td><td>5.15</td><td>0.22</td><td>1.1442</td><td>1.1325</td></tr><tr><td>22:00</td><td>4.99</td><td>4.98</td><td>0.22</td><td>1.0975</td><td>1.0959</td></tr><tr><td>23:00</td><td>1.11</td><td>3.13</td><td>0.22</td><td>0.2441</td><td>0.6887</td></tr></table></details></section></main>
+<script>
+function selectDay() {
+  const pages = [...document.querySelectorAll('.day')];
+  const active = pages.find(page => '#' + page.id === location.hash) || pages[0];
+  for (const page of pages) page.hidden = page !== active;
+  for (const link of document.querySelectorAll('nav a')) link.setAttribute('aria-current', String(link.hash === '#' + active.id));
+}
+window.addEventListener('hashchange', selectDay);
+selectDay();
+</script></body></html>

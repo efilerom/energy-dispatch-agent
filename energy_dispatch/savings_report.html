@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光储充节费回放</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #142a26; }
+  body { margin: 0; background: #f2f5f2; }
+  main { max-width: 1120px; margin: 32px auto; padding: 0 16px; }
+  h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3.5vw, 2.5rem); }
+  h2 { font-size: 1.15rem; margin: 0 0 10px; }
+  .summary { line-height: 1.65; margin: 0 0 22px; white-space: pre-line; }
+  .plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr)); gap: 14px; }
+  section { padding: 18px; border-radius: 12px; border: 1px solid #d7e1dc; background: #fff; }
+  svg { display: block; width: 100%; overflow: visible; font-size: 12px; }
+  svg text { fill: #465a54; }
+  .units { font-size: .8rem; color: #465a54; margin: 0 0 8px; }
+  .table { margin-top: 14px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: .62rem .55rem; border-bottom: 1px solid #e3ebe6; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: #465a54; font-size: .82rem; }
+</style>
+<main>
+  <header>
+    <h1>光储充节费回放</h1>
+    <p class="summary">{{summary}}</p>
+  </header>
+  <div class="plots">
+    <section>
+      <h2>每日节费</h2>
+      <p class="units">数据集货币单位 · 负值表示费用上升</p>
+      <svg id="daily" viewBox="0 0 520 230" role="img" aria-label="每日节费柱状图"></svg>
+    </section>
+    <section>
+      <h2>累计净节费</h2>
+      <p class="units">数据集货币单位 · 累计值只计入有可比结果的日期</p>
+      <svg id="cumulative" viewBox="0 0 520 230" role="img" aria-label="累计净节费折线图"></svg>
+    </section>
+  </div>
+  <section class="table">
+    <h2>每日回放结果</h2>
+    <table>
+      <thead><tr>
+        <th>日期</th><th>状态</th><th>基线费用</th><th>联合费用</th><th>节费</th>
+        <th>累计节费</th><th>联合峰值（kW）</th><th>联合超限（小时）</th>
+      </tr></thead>
+      <tbody>{{rows}}</tbody>
+    </table>
+  </section>
+</main>
+<script type="application/json" id="series">{{data}}</script>
+<script>
+  const days = JSON.parse(document.querySelector("#series").textContent);
+  const ns = "http://www.w3.org/2000/svg";
+  function element(parent, name, attributes, label) {
+    const node = document.createElementNS(ns, name);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (label !== undefined) node.textContent = label;
+    parent.append(node);
+    return node;
+  }
+
+  function chart(id, column) {
+    const svg = document.querySelector(id);
+    const valid = days.map((day, index) => [day[0], day[column], index]).filter(day => day[1] !== null);
+    if (!valid.length) {
+      element(svg, "text", {x: 260, y: 112, "text-anchor": "middle"}, "暂无可比结果");
+      return;
+    }
+    const left = 56, top = 16, width = 446, height = 180;
+    const values = valid.map(day => day[1]);
+    const min = Math.min(0, ...values);
+    const max = Math.max(0, ...values);
+    const scale = (max - min || 1) * 1.1;
+    const x = i => left + (i + .5) / days.length * width;
+    const y = value => top + height * (.05 + (max - value) / scale);
+    const ticks = [...new Set([min, (min + max) / 2, 0, max])].sort((a, b) => a - b);
+    let lastLabelY = Infinity;
+    for (const value of ticks) {
+      const pos = y(value);
+      element(svg, "line", {x1: left, x2: left + width, y1: pos, y2: pos, stroke: value ? "#e1e9e4" : "#91a49b"});
+      if (lastLabelY - pos >= 14 || value === 0) {
+        const label = value.toLocaleString("zh-CN", {maximumFractionDigits: 2});
+        element(svg, "text", {x: left - 8, y: pos + 4, "text-anchor": "end"}, label);
+        lastLabelY = pos;
+      }
+    }
+    for (const index of new Set([0, Math.floor((days.length - 1) / 2), days.length - 1])) {
+      if (days.length < 5 && index !== 0 && index !== days.length - 1) continue;
+      const anchor = days.length === 1 ? "middle" : index === 0 ? "start" :
+        index === days.length - 1 ? "end" : "middle";
+      const labelX = anchor === "start" ? left : anchor === "end" ? left + width : x(index);
+      element(svg, "text", {x: labelX, y: 221, "text-anchor": anchor}, days[index][0].slice(5));
+    }
+    if (column === 2) {
+      let previous;
+      for (const [, value, index] of valid) {
+        if (previous && previous[2] + 1 === index) {
+          element(svg, "line", {x1: x(previous[2]), y1: y(previous[1]), x2: x(index), y2: y(value),
+            stroke: "#18685a", "stroke-width": 2.5});
+        }
+        previous = [null, value, index];
+      }
+    }
+    for (const [day, value, index] of valid) {
+      const barWidth = Math.max(.7, Math.min(28, .72 * width / days.length));
+      const mark = column === 1
+        ? element(svg, "rect", {x: x(index) - barWidth / 2, y: Math.min(y(0), y(value)),
+          width: barWidth, height: Math.max(1, Math.abs(y(value) - y(0))), fill: value < 0 ? "#b25344" : "#247669"})
+        : element(svg, "circle", {cx: x(index), cy: y(value), r: days.length <= 45 ? 2.8 : 1.5, fill: "#18685a"});
+      element(mark, "title", {}, day + "  " + value.toFixed(4));
+    }
+  }
+  chart("#daily", 1);
+  chart("#cumulative", 2);
+</script>
+</html>

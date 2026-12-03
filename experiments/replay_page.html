@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>园区能源调度 · 事件回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2ed;color:#182e29;font:16px/1.6 "Noto Sans CJK SC",system-ui,sans-serif}header{background:#143a34;color:white}header div,main{max-width:980px;margin:auto;padding:24px clamp(14px,4vw,48px)}h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(26px,5vw,42px)}header p{color:#c6e2d5}nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}nav a{background:white;border:1px solid #b6c8bb;color:#184337;text-decoration:none;padding:6px 15px;border-radius:20px}nav a[aria-current=true]{background:#165947;color:white}.day{background:#fff;padding:clamp(14px,3vw,30px);border:1px solid #cbd9cc;border-radius:10px}h2{font-size:29px}.date,small,.legend,caption{color:#4a635b}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #cbd9cc;padding:12px 0;margin-bottom:17px}.metrics div{color:#405a50}.metrics strong{display:block;color:#155f47;font:600 clamp(17px,3vw,29px)/1.5 system-ui}svg{width:100%;display:block}svg text{font:12px system-ui;fill:#3d574e}.grid{stroke:#d8e0d9}.baseline,.adjusted,.notice,.limit{fill:none}.baseline{stroke:#7b6b4b;stroke-width:4;stroke-dasharray:5 5}.adjusted{stroke:#077658;stroke-width:2}.notice{stroke:#70867f;stroke-dasharray:2 3}.limit{stroke:#bd5350;stroke-dasharray:7 4}.legend span{color:#087657}small{display:block;margin-bottom:20px}article{border-left:3px solid #8daf9f;padding-left:18px;margin:15px 0 22px}summary{cursor:pointer;padding:5px 0}code{color:#48665a;font-size:12px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f1;padding:12px}ol{padding-left:22px}td,th{padding:4px;border-bottom:1px solid #dce5dc}table{font-size:14px;width:100%;text-align:right}caption{text-align:left}.billing{border-top:1px solid #cbd9cc;padding-top:10px}@media(max-width:550px){.metrics{grid-template-columns:1fr;gap:7px}.metrics strong{display:inline;margin-left:10px}.legend,small{font-size:12px}}
+</style></head><body><header><div><h1>园区能源调度 · 事件回放</h1><p>CityLearn 历史负荷与光伏 · 模拟站点通知及模型响应 · 真实优化求解</p></div></header>
+<main><nav aria-label="切换回放场景"><!--nav--></nav><!--days--></main>
+<script>
+function selectDay() {
+  const pages = [...document.querySelectorAll('.day')];
+  const active = pages.find(page => '#' + page.id === location.hash) || pages[0];
+  for (const page of pages) page.hidden = page !== active;
+  for (const link of document.querySelectorAll('nav a')) link.setAttribute('aria-current', String(link.hash === '#' + active.id));
+}
+window.addEventListener('hashchange', selectDay);
+selectDay();
+</script></body></html>

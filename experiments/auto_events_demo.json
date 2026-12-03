@@ -1,0 +1,46 @@
+[
+  {
+    "id": "demo-0802-vehicle",
+    "type": "change",
+    "replay_id": "replay-qi6l1725",
+    "target_date": "2022-08-02",
+    "hour": 17,
+    "changes": [{"type": "early_departure", "departure_hour": 20}]
+  },
+  {"id": "demo-0802-close", "type": "close_day", "replay_id": "replay-qi6l1725", "target_date": "2022-08-02"},
+  {
+    "id": "demo-0803-calendar",
+    "type": "change",
+    "replay_id": "replay-qi6l1725",
+    "target_date": "2022-08-03",
+    "hour": 18,
+    "changes": [{"type": "calendar_load", "start_hour": 18, "end_hour": 21, "extra_kw": 1.2}]
+  },
+  {"id": "demo-0803-close", "type": "close_day", "replay_id": "replay-qi6l1725", "target_date": "2022-08-03"},
+  {
+    "id": "demo-0804-solar",
+    "type": "change",
+    "replay_id": "replay-qi6l1725",
+    "target_date": "2022-08-04",
+    "hour": 10,
+    "changes": [{"type": "pv_drop", "start_hour": 10, "end_hour": 16, "fraction": 0.4}]
+  },
+  {
+    "id": "demo-0804-tariff",
+    "type": "change",
+    "replay_id": "replay-qi6l1725",
+    "target_date": "2022-08-04",
+    "hour": 12,
+    "changes": [{"type": "tariff_change", "start_hour": 20, "end_hour": 22, "price_per_kwh": 0.8}]
+  },
+  {"id": "demo-0804-close", "type": "close_day", "replay_id": "replay-qi6l1725", "target_date": "2022-08-04"},
+  {
+    "id": "demo-0805-conflict",
+    "type": "change",
+    "replay_id": "replay-qi6l1725",
+    "target_date": "2022-08-05",
+    "hour": 16,
+    "changes": [{"type": "early_departure", "departure_hour": 16}]
+  },
+  {"id": "demo-0805-close", "type": "close_day", "replay_id": "replay-qi6l1725", "target_date": "2022-08-05"}
+]

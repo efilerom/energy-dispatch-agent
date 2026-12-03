@@ -1,0 +1,14 @@
+{
+  "calendar": [
+    {"date": "2022-08-03", "published_hour": 18, "start_hour": 18, "end_hour": 21, "attendees": 10}
+  ],
+  "weather": [
+    {"date": "2022-08-04", "published_hour": 10, "start_hour": 10, "end_hour": 16,
+     "reference_shortwave_w_m2": 500, "shortwave_radiation_w_m2": 200},
+    {"date": "2022-08-04", "published_hour": 12, "start_hour": 12, "end_hour": 16,
+     "reference_shortwave_w_m2": 500, "shortwave_radiation_w_m2": 500}
+  ],
+  "devices": [
+    {"date": "2022-08-02", "published_hour": 17, "departure_hour": 20}
+  ]
+}
