@@ -14,6 +14,7 @@ from .data import DEFAULT_DB, download_source, import_data, read_day, summarize_
 from .dispatch import compare_dispatch_plans, render_dispatch
 from .hvac_dispatch import compare_hvac_dispatch, render_hvac_dispatch
 from .model_config import configure_deepseek
+from .policy_store import DEFAULT_CORPUS, DEFAULT_POLICY_DB, PolicyStore, build_policy_db
 from .rolling import render_intraday, render_replay_state, replay_intraday, replay_state
 from .savings import BASELINES, render_savings, replay_period, report_savings
 
@@ -90,7 +91,17 @@ def main() -> int:
     auto.add_argument("inbox", type=Path, help="按文件名和文件内顺序读取 JSON 事件")
     auto.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER)
     auto.add_argument("--site-sim", type=Path, help="为 site_tick 加载本地站点数据源 JSON")
+    auto.add_argument("--policy-db", type=Path, help="启用独立规程 Agent 与既有调度 Agent")
     auto.add_argument("--once", action="store_true", help="处理当前队列后退出")
+    policy_db = commands.add_parser("policy-db", help="从规程语料构建本地 SQLite 检索库")
+    policy_db.add_argument("--source", type=Path, default=DEFAULT_CORPUS)
+    policy_db.add_argument("--output", type=Path, default=DEFAULT_POLICY_DB)
+    search = commands.add_parser("policy-search", help="按站点及回放时刻搜索已发布的规程")
+    search.add_argument("site")
+    search.add_argument("date")
+    search.add_argument("hour", type=int)
+    search.add_argument("query")
+    search.add_argument("--policy-db", type=Path, default=DEFAULT_POLICY_DB)
     automatic_report = commands.add_parser("auto-report", help="导出已结算的自动调度费用和事件记录")
     automatic_report.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER)
     commands.add_parser("configure", help="一次性保存 DeepSeek API Key")
@@ -137,7 +148,11 @@ def main() -> int:
                                                      "margin_kw": args.margin, "ev_departure_hour": args.ev_departure})
             print(render_hvac_dispatch(summary))
         elif args.command == "auto-watch":
-            watch_events(args.inbox, args.ledger, once=args.once, sources=args.site_sim)
+            watch_events(args.inbox, args.ledger, once=args.once, sources=args.site_sim, policy_db=args.policy_db)
+        elif args.command == "policy-db":
+            print_json(build_policy_db(args.source, args.output))
+        elif args.command == "policy-search":
+            print_json(PolicyStore(args.policy_db).available(args.site, args.date, args.hour, args.query))
         elif args.command == "auto-report":
             print_json(export_report(args.ledger))
         elif args.command == "configure":

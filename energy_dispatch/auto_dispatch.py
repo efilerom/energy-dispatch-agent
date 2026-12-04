@@ -89,6 +89,7 @@ def apply_changes(record, changes):
     scenario = record["scenario"]
     ev = scenario["ev"].copy()
     floors = [scenario["battery"]["minimum_soc"]] * 24
+    policy_floors = [0.0] * 24
     rate = record["forecast"]["price_per_kwh"].copy()
     solar = [1.0] * 24
     extra = [0.0] * 24
@@ -101,7 +102,9 @@ def apply_changes(record, changes):
             ev["departure_hour"] = min(ev["departure_hour"], change["departure_hour"])
             continue
         for hour in range(change["start_hour"], change["end_hour"]):
-            if kind == "set_reserve":
+            if kind == "policy_reserve":
+                policy_floors[hour] = max(policy_floors[hour], change["minimum_soc_pct"] / 100)
+            elif kind == "set_reserve":
                 floors[hour] = max(scenario["battery"]["minimum_soc"], change["minimum_soc_pct"] / 100)
             elif kind == "soc_reserve":
                 floors[hour] = max(floors[hour], change["minimum_soc_pct"] / 100)
@@ -111,7 +114,7 @@ def apply_changes(record, changes):
                 extra[hour] += change["extra_kw"]
             elif kind == "tariff_change":
                 rate[hour] = change["price_per_kwh"]
-    return ev, floors, rate, solar, extra
+    return ev, [max(a, b) for a, b in zip(floors, policy_floors, strict=True)], rate, solar, extra
 
 
 def original_plan(record):
@@ -212,7 +215,7 @@ def solve_in_runtime(args):
     return json.loads(result.stdout)
 
 
-def settle(record, plan, changes):
+def settle(record, plan, changes, *, policy_unresolved=False):
     ev, floors, prices, solar, extra = apply_changes(record, changes)
     battery, cap = record["scenario"]["battery"], record["scenario"]["import_limit_kw"]
     actual = record["replay"]
@@ -222,7 +225,7 @@ def settle(record, plan, changes):
     result = {name: score_plan(value, battery, ev, floors, cap, 0, load, pv, prices)
               for name, value in plans.items()}
     baseline, adjusted = result["baseline"], result["adjusted"]
-    comparable = service_met(baseline) and service_met(adjusted)
+    comparable = not policy_unresolved and service_met(baseline) and service_met(adjusted)
     hours = []
     for hour, price in enumerate(prices):
         row = {"hour": hour, "load_kwh": load[hour], "pv_kwh": pv[hour], "price_usd_kwh": price}
@@ -234,7 +237,8 @@ def settle(record, plan, changes):
         row["savings_usd"] = row["baseline_cost_usd"] - row["adjusted_cost_usd"] if comparable else None
         row["avoided_import_kwh"] = row["baseline_import_kwh"] - row["adjusted_import_kwh"] if comparable else None
         hours.append(row)
-    return {**result, "comparable": comparable, "savings_usd": baseline["cost"] - adjusted["cost"] if comparable else None,
+    return {**result, "comparable": comparable, "policy_unresolved": policy_unresolved,
+            "savings_usd": baseline["cost"] - adjusted["cost"] if comparable else None,
             "avoided_import_kwh": baseline["import_kwh"] - adjusted["import_kwh"] if comparable else None,
             "hourly": hours}
 
