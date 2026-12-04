@@ -1,0 +1,14 @@
+[
+  {"id":"current","label":"现行 70% 条款","date":"2022-08-03","hour":18,"start_hour":18,"end_hour":21,"attendees":10,
+   "expected_clauses":["B1-EVENT-RESERVE-v2-2"],"minimum_soc_pct":70,"review":false},
+  {"id":"previous","label":"历史 55% 条款","date":"2022-08-02","hour":18,"start_hour":18,"end_hour":21,"attendees":10,
+   "expected_clauses":["B1-EVENT-RESERVE-v1-2"],"minimum_soc_pct":55,"review":false},
+  {"id":"below-threshold","label":"人数不足 10 人","date":"2022-08-03","hour":18,"start_hour":18,"end_hour":21,"attendees":9,
+   "expected_clauses":[],"minimum_soc_pct":null,"review":false},
+  {"id":"late-window","label":"19:00 起的剩余窗口","date":"2022-08-03","hour":19,"start_hour":19,"end_hour":21,"attendees":10,
+   "expected_clauses":["B1-EVENT-RESERVE-v2-2"],"minimum_soc_pct":70,"review":false},
+  {"id":"future-publication","label":"12:00 才发布的条款","date":"2022-08-03","hour":11,"start_hour":18,"end_hour":21,"attendees":10,
+   "expected_clauses":[],"minimum_soc_pct":null,"review":true},
+  {"id":"conflict","label":"70% 与 95% 条款冲突","date":"2022-08-04","hour":18,"start_hour":18,"end_hour":21,"attendees":10,
+   "expected_clauses":["B1-EVENT-RESERVE-v2-2","B1-EXERCISE-1"],"minimum_soc_pct":null,"review":true}
+]

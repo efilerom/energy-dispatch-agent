@@ -13,6 +13,8 @@ from pathlib import Path
 from .agent import complete
 from .auto_dispatch import EventPlanning, STRESS_HOURS, STRESS_KW, TOLERANCE, apply_changes, original_plan, read_event, service_met, settle
 from .dispatch import DEFAULT_RUNS
+from .policy_agent import resolve_policy
+from .policy_store import PolicyStore
 from .rolling import read_replay_batch
 from .savings import report_html
 from .site_sources import JsonReplaySources, read_site_snapshot, simulated_device_state
@@ -60,7 +62,7 @@ def accepted_metrics(score):
     return service_met(score) and max(score["grid_excess_kwh"], score["stress_grid_excess_kwh"]) <= TOLERANCE
 
 
-def respond_to_event(event, planning, model, snapshot=None):
+def respond_to_event(event, planning, model, snapshot=None, *, policy=None, prefix=None):
     choices = {"CURRENT": {"plan": planning.previous, "forecast": planning.metrics(planning.previous)}}
     attempts = {}
     tools = TOOLS if snapshot is None else TOOLS + SITE_TOOLS
@@ -68,10 +70,18 @@ def respond_to_event(event, planning, model, snapshot=None):
     system = SYSTEM
     if snapshot is not None:
         system += "站点通知仅包含时刻。按需调用 get_calendar_events、get_weather_forecast 和 get_device_state 核对来源，源数据已作为约束传入求解器。"
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": json.dumps({
+    payload = {
         "event": event, "power_limit_kw": planning.cap, "stress_added_load_kw": STRESS_KW,
         "stress_first_hours": STRESS_HOURS,
-    }, ensure_ascii=False)}]
+    }
+    if policy is not None:
+        payload["confirmed_policy"] = {"clause_ids": [row["id"] for row in policy["evidence"]],
+                                       "changes": policy["changes"]}
+    messages = list(prefix) if prefix else [{"role": "system", "content": system}]
+    if prefix and snapshot is not None:
+        messages[0] = {**messages[0], "content": messages[0]["content"] +
+                       "\n规程阶段已结束。调度阶段可按需调用日历、天气和设备状态工具核对来源。"}
+    messages.append({"role": "user", "content": json.dumps(payload, ensure_ascii=False)})
     trace = []
     for turn in range(1, MAX_MODEL_TURNS + 1):
         reply = model(messages, tools=tools)
@@ -158,7 +168,8 @@ def open_ledger(path):
     return db
 
 
-def process_event(event, *, ledger=DEFAULT_LEDGER, runs=DEFAULT_RUNS, model=complete, sources=None):
+def process_event(event, *, ledger=DEFAULT_LEDGER, runs=DEFAULT_RUNS, model=complete, sources=None,
+                  policy_store=None, policy_model=None, shared_agent=False):
     event = read_event(event)
     payload = json.dumps(event, ensure_ascii=False, sort_keys=True)
     target = event["target_date"]
@@ -180,6 +191,7 @@ def process_event(event, *, ledger=DEFAULT_LEDGER, runs=DEFAULT_RUNS, model=comp
         _, records = read_replay_batch(runs, event["replay_id"], target)
         record = records[0]
         prior_results = [json.loads(row["result"]) for row in history]
+        pending_policy = any(item.get("policy_unresolved") for item in prior_results)
         previous = prior_results[-1]["plan"] if history else original_plan(record)
         changes = [change for result, item in zip(prior_results, prior_events, strict=True)
                    for change in result.get("resolved_changes", item.get("changes", []))]
@@ -205,11 +217,38 @@ def process_event(event, *, ledger=DEFAULT_LEDGER, runs=DEFAULT_RUNS, model=comp
                 resolved = snapshot.changes
                 if resolved:
                     read_event({**event, "type": "change", "changes": resolved})
+            policy, prefix = None, None
+            has_calendar_change = any(change["type"] == "calendar_load" for change in resolved)
+            if policy_store is not None and has_calendar_change and not pending_policy:
+                context = {"site": record["scenario"]["building"], "date": target, "hour": hour,
+                           "activities": snapshot.calendar if snapshot else []}
+                if snapshot is None:
+                    policy = {"status": "needs_review", "reason": "活动变更缺少可核验的日历和人数",
+                              "context": context, "evidence": [], "trace": [], "changes": []}
+                else:
+                    try:
+                        policy, policy_messages = resolve_policy(
+                            policy_store, context, model if shared_agent else policy_model or model,
+                            dispatch_system=SYSTEM if shared_agent else None,
+                        )
+                    except (sqlite3.Error, ValueError):
+                        policy = {"status": "needs_review", "reason": "规程数据库不可读取或数据格式无效",
+                                  "context": context, "evidence": [], "trace": [], "changes": []}
+                    else:
+                        if shared_agent:
+                            prefix = policy_messages
+                resolved = resolved + policy["changes"]
             planning = EventPlanning(record, previous, changes + resolved, hour)
-            if resolved:
-                result = respond_to_event(event, planning, model, snapshot)
+            if pending_policy or (policy and policy["status"] != "confirmed"):
+                reason = policy["reason"] if policy else "本日有尚未确认的规程，后续自动采用暂停"
+                result = {"status": "needs_review", "reason": reason, "plan": planning.previous, "trace": [],
+                          "policy_unresolved": True}
+            elif resolved:
+                result = respond_to_event(event, planning, model, snapshot, policy=policy, prefix=prefix)
             else:
                 result = {"status": "no_change", "reason": "本站点时刻没有新发布的变化", "plan": previous, "trace": []}
+            if policy is not None:
+                result["policy"] = {**policy, "agent": "dispatch" if shared_agent else "policy"}
             if snapshot is not None:
                 result.update(resolved_changes=resolved, site_before=simulated_device_state(planning, snapshot))
                 if result["status"] == "adopted":
@@ -224,7 +263,7 @@ def process_event(event, *, ledger=DEFAULT_LEDGER, runs=DEFAULT_RUNS, model=comp
                 if any(abs(previous[key][slot] - result["plan"][key][slot]) > TOLERANCE for key in previous)
             ]
         else:
-            settled = settle(record, previous, changes)
+            settled = settle(record, previous, changes, policy_unresolved=pending_policy)
             result = {"status": "settled", "settlement": settled, "adjustment_events": [e["id"] for e in prior_events]}
         result.update(event=event, citylearn_revision=record["scenario"]["citylearn_revision"])
         db.execute("INSERT INTO event_log VALUES (?, ?, ?, ?, ?, ?)",
@@ -233,8 +272,9 @@ def process_event(event, *, ledger=DEFAULT_LEDGER, runs=DEFAULT_RUNS, model=comp
     return result
 
 
-def watch_events(inbox, ledger, *, once=False, interval=5, model=complete, sources=None):
+def watch_events(inbox, ledger, *, once=False, interval=5, model=complete, sources=None, policy_db=None):
     inbox.mkdir(parents=True, exist_ok=True)
+    policy_store = PolicyStore(policy_db) if policy_db is not None else None
     processed = {}
     last_error = None
     while True:
@@ -245,7 +285,8 @@ def watch_events(inbox, ledger, *, once=False, interval=5, model=complete, sourc
                     continue
                 events = json.loads(file.read_text(encoding="utf-8"))
                 for event in events if isinstance(events, list) else [events]:
-                    result = process_event(event, ledger=ledger, model=model, sources=sources)
+                    result = process_event(event, ledger=ledger, model=model, sources=sources,
+                                           policy_store=policy_store)
                     print(f"{result['event']['id']} {result['status']}", flush=True)
                 export_report(ledger)
             except (OSError, ValueError, sqlite3.Error) as exc:
@@ -288,6 +329,7 @@ def write_report(root, results):
     for date, value in settled:
         net += value["savings_usd"] or 0
         daily_rows.append({"date": date, "comparable": value["comparable"], "savings_usd": value["savings_usd"],
+                           "policy_unresolved": value.get("policy_unresolved", False),
                            "cumulative_savings_usd": net, "avoided_import_kwh": value["avoided_import_kwh"],
                            **{f"{name}_{key}": value[name][key] for name in ("baseline", "adjusted")
                               for key in ("cost", "import_kwh", "peak_kw", "over_limit_hours", "ev_shortfall_kwh",
@@ -326,7 +368,8 @@ def write_report(root, results):
             "joint_replay_over_limit_days": sum(v["adjusted"]["over_limit_hours"] > 0 for v in comparable),
             "excluded_days": [v for _, v in settled if not v["comparable"]],
         }
-        chart_rows = [{"date": row["date"], "status": "已比较" if row["comparable"] else "车辆或备用服务未达标",
+        chart_rows = [{"date": row["date"], "status": ("规程证据待确认" if row["policy_unresolved"] else
+                       "已比较" if row["comparable"] else "车辆或备用服务未达标"),
                        "baseline_cost": row["baseline_cost"], "joint_cost": row["adjusted_cost"],
                        "saved_cost": row["savings_usd"], "cumulative_saved_cost": row["cumulative_savings_usd"],
                        "joint_peak_kw": row["adjusted_peak_kw"], "joint_limit_exceeded_hours": row["adjusted_over_limit_hours"]}

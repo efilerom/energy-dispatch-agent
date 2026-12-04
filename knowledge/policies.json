@@ -1,0 +1,37 @@
+[
+  {
+    "id": "B1-EVENT-RESERVE-v1-2", "document": "Building_1 活动供电保障规程", "section": "第 2 条 · 备用电量",
+    "version": "1.0", "site": "Building_1", "event_type": "calendar_load",
+    "published_at": "2022-07-31T09:00", "valid_from": "2022-08-01", "valid_until": "2022-08-03",
+    "min_attendees": 10, "start_hour": 18, "end_hour": 21, "minimum_soc_pct": 55,
+    "text": "模拟规程。晚间办公活动人数达到 10 人时，18:00–21:00 与活动重叠的各小时末，电池 SOC 最低为 55%。"
+  },
+  {
+    "id": "B1-EVENT-RESERVE-v2-2", "document": "Building_1 活动供电保障规程", "section": "第 2 条 · 备用电量",
+    "version": "2.0", "site": "Building_1", "event_type": "calendar_load",
+    "published_at": "2022-08-03T12:00", "valid_from": "2022-08-03", "valid_until": "2022-08-06",
+    "min_attendees": 10, "start_hour": 18, "end_hour": 21, "minimum_soc_pct": 70,
+    "text": "模拟规程。临时办公活动人数达到 10 人时，18:00–21:00 与活动重叠的各小时末，电池 SOC 最低为 70%。"
+  },
+  {
+    "id": "B1-EVENT-RESERVE-v3-2", "document": "Building_1 活动供电保障规程", "section": "第 2 条 · 备用电量",
+    "version": "3.0", "site": "Building_1", "event_type": "calendar_load",
+    "published_at": "2022-08-06T09:00", "valid_from": "2022-08-06", "valid_until": "2022-09-01",
+    "min_attendees": 10, "start_hour": 18, "end_hour": 21, "minimum_soc_pct": 90,
+    "text": "模拟规程。活动人数达到 10 人时，18:00–21:00 与活动重叠的各小时末，电池 SOC 最低为 90%。"
+  },
+  {
+    "id": "B1-EXERCISE-1", "document": "Building_1 应急演练通知", "section": "第 1 条 · 演练备用",
+    "version": "1.0", "site": "Building_1", "event_type": "calendar_load",
+    "published_at": "2022-08-04T12:00", "valid_from": "2022-08-04", "valid_until": "2022-08-05",
+    "min_attendees": 10, "start_hour": 19, "end_hour": 21, "minimum_soc_pct": 95,
+    "text": "模拟冲突通知。8 月 4 日晚间活动人数达到 10 人时，19:00–21:00 与活动重叠的各小时末，电池 SOC 最低为 95%。"
+  },
+  {
+    "id": "B2-EVENT-RESERVE-v2-2", "document": "Building_2 活动供电保障规程", "section": "第 2 条 · 备用电量",
+    "version": "2.0", "site": "Building_2", "event_type": "calendar_load",
+    "published_at": "2022-08-01T09:00", "valid_from": "2022-08-01", "valid_until": "2022-09-01",
+    "min_attendees": 10, "start_hour": 18, "end_hour": 21, "minimum_soc_pct": 80,
+    "text": "模拟规程。Building_2 办公活动人数达到 10 人时，18:00–21:00 与活动重叠的各小时末，电池 SOC 最低为 80%。"
+  }
+]

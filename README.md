@@ -14,6 +14,18 @@ python3 -m energy_dispatch demo
 
 先选 **临时办公活动**。18:00 收到 10 人活动通知，在本例中换算为 1.2 kW 额外负荷。展开两次 `try_dispatch` 可看到首个候选未通过压力检验，增加预留后第二个候选通过。再查看改动时段和逐小时账单。页面也能切换到车辆提前离场、同一天两次光伏预报修订。三个场景均由模拟来源和模拟模型响应驱动，采用实际求解器计算的计划与日终结算。
 
+## 规程 RAG 与双 Agent
+
+办公活动触发后，规程 Agent 按站点和当时已发布的版本检索制度，确认适用条款及生效时段。调度 Agent 接收结构化约束，调用既有求解器，交接记录随调度一起写入账本。打开 [规程回放页面](docs/demo/policy.html)，可查看 70% SOC 条款与重排结果，也可切换到两条有效规程互相冲突的场景。
+
+```bash
+python3 -m energy_dispatch policy-db
+python3 -m energy_dispatch policy-search Building_1 2022-08-03 18 '晚间活动 备用 SOC'
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m experiments.policy_replay
+```
+
+前两条命令只需要 Python 和 SQLite FTS5。最后一条使用下方安装步骤准备的 CityLearn 和 EMHASS 环境，可生成三种架构的对照、可展开的工具调用与逐时结算。六个用例中，单 Agent + RAG 和双 Agent + RAG 的决定均为 6/6，原单 Agent 为 2/6。实验采用模拟规程与模型响应，执行实际检索与求解。[详细设计、数据和验收](docs/policy-upgrade.md)
+
 ## 能体验什么
 
 | 入口 | 业务操作 | 可核对的结果 |
